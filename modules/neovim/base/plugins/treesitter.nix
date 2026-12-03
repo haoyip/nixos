@@ -19,6 +19,7 @@
         gitignore
         just
         kdl
+        phpdoc
         sql
         ssh_config
       ];
