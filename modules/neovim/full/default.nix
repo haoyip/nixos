@@ -76,7 +76,35 @@
             stdin = true;
           };
 
-          oxfmt.command = lib.getExe pkgs.oxfmt;
+          # https://github.com/stevearc/conform.nvim/pull/903
+          oxfmt = {
+            command = lua ''
+              function(self, ctx)
+                local util = require("conform.util")
+                local command = util.find_executable(
+                  { "node_modules/.bin/oxfmt", "node_modules/.bin/vp" },
+                  "oxfmt"
+                )(self, ctx)
+                if vim.fn.executable(command) == 0 and vim.fn.executable("vp") == 1 then
+                  return "vp"
+                end
+                return command
+              end
+            '';
+
+            args = lua ''
+              function(self, ctx)
+                local command = self.command
+                if type(command) == "function" then
+                  command = command(self, ctx)
+                end
+                if vim.fs.basename(command) == "vp" then
+                  return { "fmt", "--stdin-filepath", "$FILENAME" }
+                end
+                return { "--stdin-filepath", "$FILENAME" }
+              end
+            '';
+          };
         };
 
         formatters_by_ft = {
