@@ -2,10 +2,10 @@ binds {
   Mod+Return hotkey-overlay-title="Terminal" repeat=false {
     spawn "ghostty"
   }
-  Mod+N hotkey-overlay-title="Floorp" repeat=false {
-    spawn "floorp"
+  Mod+N hotkey-overlay-title="LibreWolf" repeat=false {
+    spawn "librewolf"
   }
-  Mod+P hotkey-overlay-title="Floorp Private Window" repeat=false {
-    spawn "floorp" "--private-window"
+  Mod+P hotkey-overlay-title="LibreWolf Private Window" repeat=false {
+    spawn "librewolf" "--private-window"
   }
 }

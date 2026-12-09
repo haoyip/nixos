@@ -7,7 +7,6 @@
     ./gtk.nix
     ./mime.nix
     ./niri
-    ./floorp.nix
   ];
 
   environment.systemPackages = with pkgs; [
@@ -20,6 +19,7 @@
     jellyfin-mpv-shim
     krita
     libreoffice
+    librewolf
     mpv
     musescore
     obs-studio

@@ -34,12 +34,12 @@ window-rule {
 }
 
 window-rule {
-  match app-id="floorp"
+  match app-id="librewolf"
   open-maximized-to-edges true
 }
 
 window-rule {
-  match app-id="floorp" title="^Picture-in-Picture$"
+  match app-id="librewolf" title="^Picture-in-Picture$"
 
   open-maximized-to-edges false
   open-floating true
