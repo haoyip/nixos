@@ -1,128 +1,104 @@
-{
-  pkgs,
-  username,
-  ...
-}: {
-  imports = [
-    ./btop.nix
-    ./bacon
-    ./yazi
-  ];
+{config, ...}: let
+  username = config.meta.username;
+in {
+  flake.modules.nixos.shell = {pkgs, ...}: {
+    environment.systemPackages = with pkgs; [
+      # cli
+      bat
+      caligula
+      delta
+      dua
+      eza
+      fastfetch
+      fd
+      ffmpeg
+      fswatch
+      fzf
+      gpclient
+      gptfdisk
+      inotify-tools
+      jaq
+      lsof
+      nmap
+      pastel
+      pciutils
+      pgcli
+      psmisc
+      radeontop
+      ripgrep
+      rsync
+      smartmontools
+      speedtest-cli
+      sshfs
+      tealdeer
+      unzip
+      usbutils
+      wakeonlan
+      wl-clipboard
+      xh
+      yt-dlp
+      zip
 
-  environment.systemPackages = with pkgs; [
-    # cli
-    bat
-    caligula
-    delta
-    dua
-    eza
-    fastfetch
-    fd
-    ffmpeg
-    fishPlugins.fzf-fish
-    fswatch
-    fzf
-    gpclient
-    gptfdisk
-    inotify-tools
-    jaq
-    lsof
-    nmap
-    pastel
-    pciutils
-    pgcli
-    psmisc
-    radeontop
-    ripgrep
-    rsync
-    smartmontools
-    speedtest-cli
-    sshfs
-    tealdeer
-    unzip
-    usbutils
-    wakeonlan
-    wl-clipboard
-    xh
-    yt-dlp
-    zip
+      # nix
+      nh
+      nix-output-monitor
 
-    # nix
-    nh
-    nix-output-monitor
+      # dev
+      bunyan-rs
+      cargo-deny
+      cargo-expand
+      cargo-machete
+      cargo-nextest
+      cargo-outdated
+      cargo-wizard
+      just
+      opencode
+      opentofu
+    ];
 
-    # dev
-    bunyan-rs
-    cargo-deny
-    cargo-expand
-    cargo-machete
-    cargo-nextest
-    cargo-outdated
-    cargo-wizard
-    just
-    opencode
-    opentofu
-  ];
+    programs = {
+      git = {
+        enable = true;
 
-  programs = {
-    fish = {
-      enable = true;
+        config = {
+          user = {
+            email = "haoyiphoh@gmail.com";
+            name = "haoyiphoh";
+          };
 
-      interactiveShellInit = builtins.readFile ./fish/config.fish;
-    };
+          init.defaultBranch = "main";
 
-    starship = {
-      enable = true;
-      settings.add_newline = false;
-    };
+          core.pager = "delta";
+          interactive.diffFilter = "delta --color-only";
 
-    zoxide = {
-      enable = true;
-    };
+          delta = {
+            navigate = true;
+            light = false;
+            side-by-side = false;
+          };
 
-    direnv.enable = true;
+          merge.conflictstyle = "diff3";
+          diff.colorMoved = "default";
 
-    git = {
-      enable = true;
-
-      config = {
-        user = {
-          email = "haoyiphoh@gmail.com";
-          name = "haoyiphoh";
+          gpg.format = "ssh";
         };
+      };
 
-        init.defaultBranch = "main";
+      lazygit = {
+        enable = true;
 
-        core.pager = "delta";
-        interactive.diffFilter = "delta --color-only";
-
-        delta = {
-          navigate = true;
-          light = false;
-          side-by-side = false;
-        };
-
-        merge.conflictstyle = "diff3";
-        diff.colorMoved = "default";
-
-        gpg.format = "ssh";
+        settings.git.diffRenderers = [
+          {
+            colorArg = "always";
+            command = "delta --dark --paging=never";
+          }
+        ];
       };
     };
 
-    lazygit = {
-      enable = true;
-
-      settings.git.diffRenderers = [
-        {
-          colorArg = "always";
-          command = "delta --dark --paging=never";
-        }
-      ];
-    };
+    systemd.tmpfiles.rules = [
+      "L+ /home/${username}/.config/bat/config - - - - ${pkgs.writeText "bat-config" "--theme=catppuccin-frappe"}"
+      "L+ /home/${username}/.config/bat/themes - - - - ${./bat/themes}"
+    ];
   };
-
-  systemd.tmpfiles.rules = [
-    "L+ /home/${username}/.config/bat/config - - - - ${pkgs.writeText "bat-config" "--theme=catppuccin-frappe"}"
-    "L+ /home/${username}/.config/bat/themes - - - - ${./bat/themes}"
-  ];
 }
