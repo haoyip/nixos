@@ -100,7 +100,6 @@ in {
         zen-backup
         zen-configuration
         zen-hardware-configuration
-        zen-odbc
         zen-scripts
         zen-ssh
         zen-virtualisation
