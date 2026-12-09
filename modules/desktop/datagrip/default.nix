@@ -2,7 +2,7 @@
   username = config.meta.username;
 in {
   flake.modules.nixos.datagrip = {pkgs, ...}: {
-    environment.systemPackages = [pkgs.jetbrains.datagrip];
+    environment.systemPackages = [pkgs.datagrip];
 
     systemd.tmpfiles.rules = [
       "L+ /home/${username}/.config/ideavim/ideavimrc - - - - ${./ideavimrc}"
