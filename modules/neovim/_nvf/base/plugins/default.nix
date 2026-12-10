@@ -7,7 +7,6 @@
     ./flash.nix
     ./gitsigns.nix
     ./grug-far.nix
-    ./harpoon.nix
     ./lualine.nix
     ./mini-ai.nix
     ./mini-icons.nix

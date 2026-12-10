@@ -112,7 +112,7 @@
       }
       {
         mode = "n";
-        key = "<leader>bb";
+        key = "<leader>h";
         lua = true;
         desc = "Picker: Buffers";
         action = "function() Snacks.picker.buffers({}) end";
