@@ -22,14 +22,6 @@
     sops
   ];
 
-  shellAspects = with inputs.self.nixosModules; [
-    shell
-    bacon
-    btop
-    fish
-    yazi
-  ];
-
   desktopAspects = with inputs.self.nixosModules; [
     desktop
     datagrip
@@ -44,7 +36,6 @@ in {
   flake.nixosConfigurations = {
     b450 = mkSystem (
       commonAspects
-      ++ shellAspects
       ++ (with inputs.self.nixosModules; [
         b450-anki-sync-server
         b450-backup
@@ -61,13 +52,13 @@ in {
         b450-update-ddns
         b450-vaultwarden
         b450-wireguard
+        shell
         neovim
       ])
     );
 
     zen = mkSystem (
       commonAspects
-      ++ shellAspects
       ++ desktopAspects
       ++ (with inputs.self.nixosModules; [
         zen-backup
@@ -77,6 +68,7 @@ in {
         zen-ssh
         zen-virtualisation
         zen-wireguard
+        shell
         neovim-full
       ])
     );

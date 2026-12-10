@@ -1,7 +1,13 @@
-{config, ...}: let
-  username = config.meta.username;
-in {
+{...}: {
   flake.nixosModules.yazi = {pkgs, ...}: let
+    yaziConfig = pkgs.runCommandLocal "yazi-config" {} ''
+      mkdir -p $out/plugins
+      ln -s ${./yazi.toml} $out/yazi.toml
+      ln -s ${./keymap.toml} $out/keymap.toml
+      ln -s ${./theme.toml} $out/theme.toml
+      ln -s ${pkgs.yaziPlugins.smart-enter} $out/plugins/smart-enter.yazi
+    '';
+
     termfilechooserConfig = pkgs.writeText "termfilechooser-config" ''
       [filechooser]
       cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
@@ -22,17 +28,17 @@ in {
       icon = "${./yazi.png}";
     };
   in {
-    environment.systemPackages = [
-      pkgs.yazi
-      yaziDesktop
-    ];
+    environment = {
+      systemPackages = [
+        pkgs.yazi
+        yaziDesktop
+      ];
 
-    systemd.tmpfiles.rules = [
-      "L+ /home/${username}/.config/yazi/keymap.toml - - - - ${./keymap.toml}"
-      "L+ /home/${username}/.config/yazi/theme.toml - - - - ${./theme.toml}"
-      "L+ /home/${username}/.config/yazi/yazi.toml - - - - ${./yazi.toml}"
-      "L+ /home/${username}/.config/yazi/plugins/smart-enter.yazi - - - - ${pkgs.yaziPlugins.smart-enter}"
-      "L+ /home/${username}/.config/xdg-desktop-portal-termfilechooser/config - - - - ${termfilechooserConfig}"
-    ];
+      # Yazi reads its config dir directly, so no files in $HOME are needed.
+      variables.YAZI_CONFIG_HOME = "${yaziConfig}";
+
+      # The portal checks $XDG_CONFIG_HOME, then /etc/xdg.
+      etc."xdg/xdg-desktop-portal-termfilechooser/config".source = termfilechooserConfig;
+    };
   };
 }

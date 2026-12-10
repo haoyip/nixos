@@ -1,9 +1,8 @@
-{config, ...}: let
-  username = config.meta.username;
-in {
-  flake.nixosModules.shell = {pkgs, ...}: {
-    environment.systemPackages = with pkgs; [
+{inputs, ...}: let
+  shellPackages = pkgs:
+    with pkgs; [
       # cli
+      bacon
       bat
       caligula
       delta
@@ -56,6 +55,92 @@ in {
       opentofu
     ];
 
+  batConfig = pkgs:
+    pkgs.runCommandLocal "bat-config" {} ''
+      mkdir -p $out
+      ln -s ${pkgs.writeText "bat-config" "--theme=catppuccin-frappe"} $out/config
+      ln -s ${./bat/themes} $out/themes
+    '';
+
+  btopConfig = pkgs:
+    pkgs.writeText "btop.conf" ''
+      color_theme = "tokyo-night"
+      theme_background = True
+      update_ms = 500
+      vim_keys = True
+    '';
+
+  btopWrapped = pkgs:
+    pkgs.symlinkJoin {
+      name = "btop";
+      paths = [pkgs.btop];
+
+      nativeBuildInputs = [pkgs.makeWrapper];
+
+      postBuild = ''
+        wrapProgram $out/bin/btop --add-flags "-c ${btopConfig pkgs}"
+      '';
+
+      meta = pkgs.btop.meta;
+    };
+
+  yaziConfig = pkgs:
+    pkgs.runCommandLocal "yazi-config" {} ''
+      mkdir -p $out/plugins
+      ln -s ${./yazi/yazi.toml} $out/yazi.toml
+      ln -s ${./yazi/keymap.toml} $out/keymap.toml
+      ln -s ${./yazi/theme.toml} $out/theme.toml
+      ln -s ${pkgs.yaziPlugins.smart-enter} $out/plugins/smart-enter.yazi
+    '';
+in {
+  perSystem = {
+    pkgs,
+    config,
+    ...
+  }: {
+    packages.shell = pkgs.symlinkJoin {
+      name = "shell";
+      paths =
+        shellPackages pkgs
+        ++ [
+          config.packages.fish
+
+          pkgs.btop
+          pkgs.yazi
+        ];
+
+      nativeBuildInputs = [
+        pkgs.makeWrapper
+      ];
+
+      postBuild = ''
+        wrapProgram $out/bin/fish --prefix PATH : $out/bin
+
+        wrapProgram $out/bin/bat \
+          --set-default BAT_CONFIG_DIR ${batConfig pkgs}
+
+        wrapProgram $out/bin/btop \
+          --add-flags "-c ${btopConfig pkgs}"
+
+        wrapProgram $out/bin/yazi \
+          --set-default YAZI_CONFIG_HOME ${yaziConfig pkgs}
+      '';
+
+      meta = config.packages.fish.meta // {mainProgram = "fish";};
+    };
+  };
+
+  flake.nixosModules.shell = {pkgs, ...}: {
+    imports = [
+      inputs.self.nixosModules.fish
+      inputs.self.nixosModules.yazi
+    ];
+
+    environment = {
+      systemPackages = shellPackages pkgs ++ [(btopWrapped pkgs)];
+      variables.BAT_CONFIG_DIR = "${batConfig pkgs}";
+    };
+
     programs = {
       git = {
         enable = true;
@@ -95,10 +180,5 @@ in {
         ];
       };
     };
-
-    systemd.tmpfiles.rules = [
-      "L+ /home/${username}/.config/bat/config - - - - ${pkgs.writeText "bat-config" "--theme=catppuccin-frappe"}"
-      "L+ /home/${username}/.config/bat/themes - - - - ${./bat/themes}"
-    ];
   };
 }
