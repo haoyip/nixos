@@ -31,6 +31,7 @@
         end
 
         ${lib.getExe pkgs.direnv} hook fish | source
+        ${lib.getExe pkgs.zoxide} init --cmd cd fish | source
 
         ${builtins.readFile ./config.fish}
       end
@@ -89,21 +90,10 @@ in {
 
     programs.starship = {
       enable = true;
-      # The fish package wires starship up itself.
-      enableFishIntegration = false;
       settings = starshipSettings;
     };
 
-    programs.zoxide = {
-      enable = true;
-      # The fish package wires zoxide up itself.
-      enableFishIntegration = false;
-    };
-
-    programs.direnv = {
-      enable = true;
-      # The fish package wires direnv up itself.
-      enableFishIntegration = false;
-    };
+    programs.direnv.enable = true;
+    programs.zoxide.enable = true;
   };
 }
