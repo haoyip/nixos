@@ -1,5 +1,28 @@
 {...}: {
-  flake.modules.nixos.desktop = {pkgs, ...}: {
+  flake.modules.nixos.desktop = {pkgs, ...}: let
+    # nixpkgs wraps anydesk with `--prefix GDK_BACKEND : x11`, which yields
+    # `x11:wayland` when GDK_BACKEND is already set. GTK only accepts
+    # comma-separated backends, so force `x11` outright.
+    anydesk = pkgs.anydesk.overrideAttrs (old: {
+      postFixup = ''
+        patchelf \
+          --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
+          $out/bin/anydesk
+
+        wrapProgram $out/bin/anydesk \
+          --prefix PATH : ${
+          pkgs.lib.makeBinPath [
+            pkgs.lsb-release
+            pkgs.pciutils
+          ]
+        } \
+          --set GDK_BACKEND x11 \
+          --suffix PATH : ${pkgs.lib.makeBinPath [pkgs.net-tools]} \
+          --set GTK_THEME Adwaita --set GDK_SCALE 2 \
+          --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath old.buildInputs}
+      '';
+    });
+  in {
     environment.systemPackages = with pkgs; [
       # desktop apps
       anki
