@@ -1,47 +1,50 @@
 {self, ...}: let
-  shellPackages = pkgs:
+  defaultPackages = pkgs:
     with pkgs; [
-      # cli
-      bacon
-      caligula
       delta
-      dua
       eza
-      fastfetch
       fd
+      fzf
+      ripgrep
+      rsync
+      unzip
+      zip
+    ];
+
+  fullPackages = pkgs:
+    defaultPackages pkgs
+    ++ (with pkgs; [
+      # cli
+      caligula
+      dua
+      fastfetch
       ffmpeg
       fswatch
-      fzf
       gpclient
       gptfdisk
       inotify-tools
       jaq
       lsof
+      nh
+      nix-output-monitor
       nmap
       pastel
       pciutils
       pgcli
       psmisc
       radeontop
-      ripgrep
-      rsync
       smartmontools
       speedtest-cli
       sshfs
       tealdeer
-      unzip
       usbutils
       wakeonlan
       wl-clipboard
       xh
       yt-dlp
-      zip
-
-      # nix
-      nh
-      nix-output-monitor
 
       # dev
+      bacon
       bunyan-rs
       cargo-deny
       cargo-expand
@@ -52,17 +55,23 @@
       just
       opencode
       opentofu
-    ];
-in {
-  perSystem = {
+    ]);
+
+  variants = {
+    default = defaultPackages;
+    full = fullPackages;
+  };
+
+  mkShellBundle = {
     pkgs,
+    variant,
     self',
-    ...
-  }: {
-    packages.shell = pkgs.symlinkJoin {
-      name = "shell";
+  }:
+    pkgs.symlinkJoin {
+      name = "shell-${variant}";
+
       paths =
-        shellPackages pkgs
+        variants.${variant} pkgs
         ++ [
           self'.packages.bat
           self'.packages.btop
@@ -81,9 +90,8 @@ in {
 
       meta = self'.packages.fish.meta // {mainProgram = "fish";};
     };
-  };
 
-  flake.nixosModules.shell = {pkgs, ...}: {
+  mkShellAspect = variant: {pkgs, ...}: {
     # The shell aspect is a bundle: hosts only need to import `shell`.
     imports = [
       self.nixosModules.fish
@@ -91,7 +99,7 @@ in {
     ];
 
     environment.systemPackages =
-      shellPackages pkgs
+      variants.${variant} pkgs
       ++ [
         self.packages.${pkgs.stdenv.hostPlatform.system}.bat
         self.packages.${pkgs.stdenv.hostPlatform.system}.btop
@@ -137,4 +145,25 @@ in {
       };
     };
   };
+in {
+  perSystem = {
+    pkgs,
+    self',
+    ...
+  }: {
+    packages = {
+      shell = mkShellBundle {
+        inherit pkgs self';
+        variant = "default";
+      };
+
+      shell-full = mkShellBundle {
+        inherit pkgs self';
+        variant = "full";
+      };
+    };
+  };
+
+  flake.nixosModules.shell = mkShellAspect "default";
+  flake.nixosModules.shell-full = mkShellAspect "full";
 }

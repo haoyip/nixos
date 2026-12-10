@@ -69,7 +69,7 @@ in {
         zen-ssh
         zen-virtualisation
         zen-wireguard
-        shell
+        shell-full
         neovim-full
       ])
     );
