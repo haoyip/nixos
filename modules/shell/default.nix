@@ -1,9 +1,8 @@
-{inputs, ...}: let
+{self, ...}: let
   shellPackages = pkgs:
     with pkgs; [
       # cli
       bacon
-      bat
       caligula
       delta
       dua
@@ -54,48 +53,10 @@
       opencode
       opentofu
     ];
-
-  batConfig = pkgs:
-    pkgs.runCommandLocal "bat-config" {} ''
-      mkdir -p $out
-      ln -s ${pkgs.writeText "bat-config" "--theme=catppuccin-frappe"} $out/config
-      ln -s ${./bat/themes} $out/themes
-    '';
-
-  btopConfig = pkgs:
-    pkgs.writeText "btop.conf" ''
-      color_theme = "tokyo-night"
-      theme_background = True
-      update_ms = 500
-      vim_keys = True
-    '';
-
-  btopWrapped = pkgs:
-    pkgs.symlinkJoin {
-      name = "btop";
-      paths = [pkgs.btop];
-
-      nativeBuildInputs = [pkgs.makeWrapper];
-
-      postBuild = ''
-        wrapProgram $out/bin/btop --add-flags "-c ${btopConfig pkgs}"
-      '';
-
-      meta = pkgs.btop.meta;
-    };
-
-  yaziConfig = pkgs:
-    pkgs.runCommandLocal "yazi-config" {} ''
-      mkdir -p $out/plugins
-      ln -s ${./yazi/yazi.toml} $out/yazi.toml
-      ln -s ${./yazi/keymap.toml} $out/keymap.toml
-      ln -s ${./yazi/theme.toml} $out/theme.toml
-      ln -s ${pkgs.yaziPlugins.smart-enter} $out/plugins/smart-enter.yazi
-    '';
 in {
   perSystem = {
     pkgs,
-    config,
+    self',
     ...
   }: {
     packages.shell = pkgs.symlinkJoin {
@@ -103,43 +64,38 @@ in {
       paths =
         shellPackages pkgs
         ++ [
-          config.packages.fish
-
-          pkgs.btop
-          pkgs.yazi
+          self'.packages.bat
+          self'.packages.btop
+          self'.packages.fish
+          self'.packages.yazi
         ];
 
       nativeBuildInputs = [
         pkgs.makeWrapper
       ];
 
+      # `nix run` execs bin/fish without adding the package to PATH.
       postBuild = ''
         wrapProgram $out/bin/fish --prefix PATH : $out/bin
-
-        wrapProgram $out/bin/bat \
-          --set-default BAT_CONFIG_DIR ${batConfig pkgs}
-
-        wrapProgram $out/bin/btop \
-          --add-flags "-c ${btopConfig pkgs}"
-
-        wrapProgram $out/bin/yazi \
-          --set-default YAZI_CONFIG_HOME ${yaziConfig pkgs}
       '';
 
-      meta = config.packages.fish.meta // {mainProgram = "fish";};
+      meta = self'.packages.fish.meta // {mainProgram = "fish";};
     };
   };
 
   flake.nixosModules.shell = {pkgs, ...}: {
+    # The shell aspect is a bundle: hosts only need to import `shell`.
     imports = [
-      inputs.self.nixosModules.fish
-      inputs.self.nixosModules.yazi
+      self.nixosModules.fish
+      self.nixosModules.yazi
     ];
 
-    environment = {
-      systemPackages = shellPackages pkgs ++ [(btopWrapped pkgs)];
-      variables.BAT_CONFIG_DIR = "${batConfig pkgs}";
-    };
+    environment.systemPackages =
+      shellPackages pkgs
+      ++ [
+        self.packages.${pkgs.stdenv.hostPlatform.system}.bat
+        self.packages.${pkgs.stdenv.hostPlatform.system}.btop
+      ];
 
     programs = {
       git = {

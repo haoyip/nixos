@@ -1,6 +1,7 @@
 {
   config,
   inputs,
+  self,
   ...
 }: let
   inherit (inputs.nixpkgs) lib;
@@ -76,12 +77,14 @@ in {
     pkgs,
     lib,
     ...
-  }: {
-    users.users.${username}.shell = mkFish pkgs;
+  }: let
+    fish = self.packages.${pkgs.stdenv.hostPlatform.system}.fish;
+  in {
+    users.users.${username}.shell = fish;
 
     programs.fish = {
       enable = true;
-      package = mkFish pkgs;
+      package = fish;
 
       # The package sources its configuration before /etc/fish/config.fish, so
       # drop the default NixOS `ls` alias that would shadow ours.

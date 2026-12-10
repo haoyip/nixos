@@ -1,13 +1,17 @@
-{...}: {
-  flake.nixosModules.yazi = {pkgs, ...}: let
-    yaziConfig = pkgs.runCommandLocal "yazi-config" {} ''
-      mkdir -p $out/plugins
-      ln -s ${./yazi.toml} $out/yazi.toml
-      ln -s ${./keymap.toml} $out/keymap.toml
-      ln -s ${./theme.toml} $out/theme.toml
-      ln -s ${pkgs.yaziPlugins.smart-enter} $out/plugins/smart-enter.yazi
-    '';
+{self, inputs, ...}: {
+  perSystem = {pkgs, ...}: {
+    packages.yazi = inputs.wrapper-modules.wrappers.yazi.wrap {
+      inherit pkgs;
+      settings = {
+        yazi = builtins.fromTOML (builtins.readFile ./yazi.toml);
+        keymap = builtins.fromTOML (builtins.readFile ./keymap.toml);
+        theme = builtins.fromTOML (builtins.readFile ./theme.toml);
+      };
+      plugins.smart-enter = pkgs.yaziPlugins.smart-enter;
+    };
+  };
 
+  flake.nixosModules.yazi = {pkgs, ...}: let
     termfilechooserConfig = pkgs.writeText "termfilechooser-config" ''
       [filechooser]
       cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
@@ -30,12 +34,9 @@
   in {
     environment = {
       systemPackages = [
-        pkgs.yazi
+        self.packages.${pkgs.stdenv.hostPlatform.system}.yazi
         yaziDesktop
       ];
-
-      # Yazi reads its config dir directly, so no files in $HOME are needed.
-      variables.YAZI_CONFIG_HOME = "${yaziConfig}";
 
       # The portal checks $XDG_CONFIG_HOME, then /etc/xdg.
       etc."xdg/xdg-desktop-portal-termfilechooser/config".source = termfilechooserConfig;

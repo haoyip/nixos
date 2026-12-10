@@ -1,4 +1,5 @@
 {
+  self,
   inputs,
   lib,
   ...
@@ -15,14 +16,14 @@
       inherit modules system pkgs;
     };
 
-  commonAspects = with inputs.self.nixosModules; [
+  commonAspects = with self.nixosModules; [
     common-configuration
     maintenance
     common-scripts
     sops
   ];
 
-  desktopAspects = with inputs.self.nixosModules; [
+  desktopAspects = with self.nixosModules; [
     desktop
     datagrip
     easyeffects
@@ -36,7 +37,7 @@ in {
   flake.nixosConfigurations = {
     b450 = mkSystem (
       commonAspects
-      ++ (with inputs.self.nixosModules; [
+      ++ (with self.nixosModules; [
         b450-anki-sync-server
         b450-backup
         b450-caddy
@@ -60,7 +61,7 @@ in {
     zen = mkSystem (
       commonAspects
       ++ desktopAspects
-      ++ (with inputs.self.nixosModules; [
+      ++ (with self.nixosModules; [
         zen-backup
         zen-configuration
         zen-hardware-configuration
