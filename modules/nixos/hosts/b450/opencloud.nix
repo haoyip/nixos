@@ -1,7 +1,7 @@
 {config, ...}: let
   domain = config.meta.domain;
 in {
-  flake.modules.nixos.b450-opencloud = {
+  flake.nixosModules.b450-opencloud = {
     lib,
     pkgs,
     ...

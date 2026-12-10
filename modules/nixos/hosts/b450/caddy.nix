@@ -1,7 +1,7 @@
 {config, ...}: let
   domain = config.meta.domain;
 in {
-  flake.modules.nixos.b450-caddy = {
+  flake.nixosModules.b450-caddy = {
     config,
     pkgs,
     ...

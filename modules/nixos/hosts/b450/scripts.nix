@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.b450-scripts = {pkgs, ...}: {
+  flake.nixosModules.b450-scripts = {pkgs, ...}: {
     environment.systemPackages = [
       (pkgs.writeShellApplication {
         name = "unlock";

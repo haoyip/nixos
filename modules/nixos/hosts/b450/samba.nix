@@ -1,7 +1,7 @@
 {config, ...}: let
   username = config.meta.username;
 in {
-  flake.modules.nixos.b450-samba = {...}: {
+  flake.nixosModules.b450-samba = {...}: {
     services.samba = {
       enable = true;
       openFirewall = true;

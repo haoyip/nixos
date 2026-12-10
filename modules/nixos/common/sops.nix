@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  flake.modules.nixos.sops = {pkgs, ...}: let
+  flake.nixosModules.sops = {pkgs, ...}: let
     secretspath = builtins.toString inputs.mysecrets;
   in {
     imports = [

@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.b450-wireguard = {
+  flake.nixosModules.b450-wireguard = {
     pkgs,
     config,
     ...

@@ -1,7 +1,7 @@
 {config, ...}: let
   username = config.meta.username;
 in {
-  flake.modules.nixos.ghostty = {pkgs, ...}: {
+  flake.nixosModules.ghostty = {pkgs, ...}: {
     environment.systemPackages = [pkgs.ghostty];
 
     systemd.tmpfiles.rules = [

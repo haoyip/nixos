@@ -15,14 +15,14 @@
       inherit modules system pkgs;
     };
 
-  commonAspects = with inputs.self.modules.nixos; [
+  commonAspects = with inputs.self.nixosModules; [
     common-configuration
     maintenance
     common-scripts
     sops
   ];
 
-  shellAspects = with inputs.self.modules.nixos; [
+  shellAspects = with inputs.self.nixosModules; [
     shell
     bacon
     btop
@@ -30,7 +30,7 @@
     yazi
   ];
 
-  desktopAspects = with inputs.self.modules.nixos; [
+  desktopAspects = with inputs.self.nixosModules; [
     desktop
     datagrip
     easyeffects
@@ -45,7 +45,7 @@ in {
     b450 = mkSystem (
       commonAspects
       ++ shellAspects
-      ++ (with inputs.self.modules.nixos; [
+      ++ (with inputs.self.nixosModules; [
         b450-anki-sync-server
         b450-backup
         b450-caddy
@@ -69,7 +69,7 @@ in {
       commonAspects
       ++ shellAspects
       ++ desktopAspects
-      ++ (with inputs.self.modules.nixos; [
+      ++ (with inputs.self.nixosModules; [
         zen-backup
         zen-configuration
         zen-hardware-configuration

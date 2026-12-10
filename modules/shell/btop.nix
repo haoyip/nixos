@@ -1,7 +1,7 @@
 {config, ...}: let
   username = config.meta.username;
 in {
-  flake.modules.nixos.btop = {pkgs, ...}: {
+  flake.nixosModules.btop = {pkgs, ...}: {
     environment.systemPackages = [pkgs.btop];
 
     systemd.tmpfiles.rules = [

@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  flake.modules.nixos.zen-hardware-configuration = {
+  flake.nixosModules.zen-hardware-configuration = {
     config,
     lib,
     modulesPath,

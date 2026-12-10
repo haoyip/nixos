@@ -1,7 +1,7 @@
 {config, ...}: let
   username = config.meta.username;
 in {
-  flake.modules.nixos.shell = {pkgs, ...}: {
+  flake.nixosModules.shell = {pkgs, ...}: {
     environment.systemPackages = with pkgs; [
       # cli
       bat

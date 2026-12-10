@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.b450-backup = {pkgs, ...}: let
+  flake.nixosModules.b450-backup = {pkgs, ...}: let
     hy-snapshot = pkgs.writeShellApplication {
       name = "hy-snapshot";
 

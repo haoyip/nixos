@@ -1,7 +1,7 @@
 {config, ...}: let
   username = config.meta.username;
 in {
-  flake.modules.nixos.zen-ssh = {config, ...}: {
+  flake.nixosModules.zen-ssh = {config, ...}: {
     sops.secrets = {
       "private_keys/me_github" = {
         owner = username;

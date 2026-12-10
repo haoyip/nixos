@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.b450-vaultwarden = {lib, ...}: {
+  flake.nixosModules.b450-vaultwarden = {lib, ...}: {
     services.vaultwarden = {
       enable = true;
       backupDir = "/data/8tb_1/vaultwarden-backup";

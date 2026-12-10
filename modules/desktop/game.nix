@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.game = {pkgs, ...}: {
+  flake.nixosModules.game = {pkgs, ...}: {
     programs.steam.enable = true;
     programs.gamemode.enable = true;
 

@@ -1,7 +1,7 @@
 {config, ...}: let
   username = config.meta.username;
 in {
-  flake.modules.nixos.zen-backup = {pkgs, ...}: {
+  flake.nixosModules.zen-backup = {pkgs, ...}: {
     systemd.services.hy-backup = {
       serviceConfig = {
         Type = "oneshot";

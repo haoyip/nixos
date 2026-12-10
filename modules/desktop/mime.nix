@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.mime = {pkgs, ...}: let
+  flake.nixosModules.mime = {pkgs, ...}: let
     audioMimeTypes = [
       "audio/mpeg"
       "audio/mp4"

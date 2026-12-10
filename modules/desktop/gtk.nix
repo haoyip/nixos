@@ -1,7 +1,7 @@
 {config, ...}: let
   username = config.meta.username;
 in {
-  flake.modules.nixos.gtk = {pkgs, ...}: let
+  flake.nixosModules.gtk = {pkgs, ...}: let
     settings = ''
       [Settings]
       gtk-cursor-theme-name=Bibata-Modern-Ice

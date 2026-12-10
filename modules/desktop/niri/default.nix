@@ -1,7 +1,7 @@
 {config, ...}: let
   username = config.meta.username;
 in {
-  flake.modules.nixos.niri = {pkgs, ...}: {
+  flake.nixosModules.niri = {pkgs, ...}: {
     environment.defaultPackages = with pkgs; [
       bibata-cursors
       brightnessctl

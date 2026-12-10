@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.b450-immich = {lib, ...}: let
+  flake.nixosModules.b450-immich = {lib, ...}: let
     mediaLocation = "/data/8tb_1/immich";
   in {
     services.immich = {

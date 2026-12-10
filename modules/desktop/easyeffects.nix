@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.easyeffects = {pkgs, ...}: {
+  flake.nixosModules.easyeffects = {pkgs, ...}: {
     environment.systemPackages = [pkgs.easyeffects];
 
     systemd.user.services.easyeffects = {

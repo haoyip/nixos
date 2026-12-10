@@ -1,7 +1,7 @@
 {config, ...}: let
   domain = config.meta.domain;
 in {
-  flake.modules.nixos.b450-configuration = {pkgs, ...}: {
+  flake.nixosModules.b450-configuration = {pkgs, ...}: {
     networking.hostName = "b450";
 
     networking.firewall.interfaces.wg0 = {

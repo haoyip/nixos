@@ -1,7 +1,7 @@
 {config, ...}: let
   username = config.meta.username;
 in {
-  flake.modules.nixos.datagrip = {pkgs, ...}: {
+  flake.nixosModules.datagrip = {pkgs, ...}: {
     environment.systemPackages = [pkgs.datagrip];
 
     systemd.tmpfiles.rules = [

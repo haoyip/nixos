@@ -72,7 +72,7 @@ in {
     packages.fish = mkFish pkgs;
   };
 
-  flake.modules.nixos.fish = {
+  flake.nixosModules.fish = {
     pkgs,
     lib,
     ...

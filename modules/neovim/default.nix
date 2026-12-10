@@ -70,6 +70,6 @@ in {
     };
   };
 
-  flake.modules.nixos.neovim = mkNeovimAspect "default";
-  flake.modules.nixos.neovim-full = mkNeovimAspect "full";
+  flake.nixosModules.neovim = mkNeovimAspect "default";
+  flake.nixosModules.neovim-full = mkNeovimAspect "full";
 }

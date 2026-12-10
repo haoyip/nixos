@@ -1,7 +1,7 @@
 {config, ...}: let
   username = config.meta.username;
 in {
-  flake.modules.nixos.common-configuration = {pkgs, ...}: let
+  flake.nixosModules.common-configuration = {pkgs, ...}: let
     hasIPv6Internet = true;
     StateDirectory = "dnscrypt-proxy";
   in {

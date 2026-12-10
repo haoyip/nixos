@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.maintenance = {
+  flake.nixosModules.maintenance = {
     nix.gc = {
       automatic = true;
       dates = "Sun *-*-* 03:00:00";

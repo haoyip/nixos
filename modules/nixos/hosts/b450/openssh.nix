@@ -1,7 +1,7 @@
 {config, ...}: let
   username = config.meta.username;
 in {
-  flake.modules.nixos.b450-openssh = {config, ...}: {
+  flake.nixosModules.b450-openssh = {config, ...}: {
     sops.secrets = {
       "authorized_keys/b450/zen" = {
         owner = username;

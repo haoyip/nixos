@@ -1,7 +1,7 @@
 {config, ...}: let
   domain = config.meta.domain;
 in {
-  flake.modules.nixos.zen-wireguard = {
+  flake.nixosModules.zen-wireguard = {
     config,
     pkgs,
     ...

@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.b450-jellyfin = {
+  flake.nixosModules.b450-jellyfin = {
     lib,
     pkgs,
     ...

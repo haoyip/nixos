@@ -1,7 +1,7 @@
 {config, ...}: let
   username = config.meta.username;
 in {
-  flake.modules.nixos.zen-scripts = {
+  flake.nixosModules.zen-scripts = {
     config,
     pkgs,
     ...

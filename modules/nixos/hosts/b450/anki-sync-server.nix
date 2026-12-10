@@ -1,7 +1,7 @@
 {config, ...}: let
   username = config.meta.username;
 in {
-  flake.modules.nixos.b450-anki-sync-server = {
+  flake.nixosModules.b450-anki-sync-server = {
     config,
     lib,
     pkgs,

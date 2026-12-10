@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.desktop = {pkgs, ...}: let
+  flake.nixosModules.desktop = {pkgs, ...}: let
     # nixpkgs wraps anydesk with `--prefix GDK_BACKEND : x11`, which yields
     # `x11:wayland` when GDK_BACKEND is already set. GTK only accepts
     # comma-separated backends, so force `x11` outright.

@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.zen-configuration = {...}: {
+  flake.nixosModules.zen-configuration = {...}: {
     networking.hostName = "zen";
   };
 }

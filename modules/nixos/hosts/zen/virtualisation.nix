@@ -1,7 +1,7 @@
 {config, ...}: let
   username = config.meta.username;
 in {
-  flake.modules.nixos.zen-virtualisation = {pkgs, ...}: {
+  flake.nixosModules.zen-virtualisation = {pkgs, ...}: {
     virtualisation = {
       containers.enable = true;
 

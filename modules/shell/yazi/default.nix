@@ -1,7 +1,7 @@
 {config, ...}: let
   username = config.meta.username;
 in {
-  flake.modules.nixos.yazi = {pkgs, ...}: let
+  flake.nixosModules.yazi = {pkgs, ...}: let
     termfilechooserConfig = pkgs.writeText "termfilechooser-config" ''
       [filechooser]
       cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh

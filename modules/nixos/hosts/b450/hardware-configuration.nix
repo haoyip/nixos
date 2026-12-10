@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.b450-hardware-configuration = {
+  flake.nixosModules.b450-hardware-configuration = {
     config,
     lib,
     pkgs,
