@@ -5,6 +5,7 @@
     ./folding.nix
     ./keymaps.nix
     ./plugins
+    ./session.nix
     ./tab.nix
     ./title.nix
     ./window.nix

@@ -38,7 +38,7 @@
                 icon = " ";
                 key = "s";
                 desc = "Restore Session";
-                action = ":lua require('persistence').load()";
+                action = ":lua require('session').load()";
               }
               {
                 icon = " ";

@@ -13,7 +13,6 @@
     ./mini-icons.nix
     ./mini-notify.nix
     ./mini-surround.nix
-    ./persistence.nix
     ./snacks.nix
     ./tiny-cmdline.nix
     ./todo-comments.nix
