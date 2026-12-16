@@ -28,7 +28,6 @@
     datagrip
     easyeffects
     game
-    ghostty
     gtk
     mime
     niri

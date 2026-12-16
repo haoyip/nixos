@@ -37,17 +37,13 @@
       })
       audioMimeTypes);
 
-    nvimGhostty = pkgs.writeShellScriptBin "nvim-ghostty" ''
-      exec ${pkgs.ghostty}/bin/ghostty -e nvim "$@"
-    '';
-
     nvimTerminal = pkgs.makeDesktopItem {
-      name = "nvim-ghostty";
-      desktopName = "nvim (ghostty)";
+      name = "nvim-zellij";
+      desktopName = "nvim (zellij)";
       genericName = "Text Editor";
       comment = "Edit text files in a terminal window";
       icon = "nvim";
-      exec = "${nvimGhostty}/bin/nvim-ghostty %F";
+      exec = "${pkgs.zellij}/bin/zellij terminal -e nvim %F";
       terminal = false;
       categories = ["Utility" "TextEditor" "Development"];
 
@@ -71,12 +67,12 @@
         "image/webp" = ["imv.desktop"];
         "image/gif" = ["imv.desktop"];
 
-        "text/plain" = ["nvim-ghostty.desktop"];
-        "text/markdown" = ["nvim-ghostty.desktop"];
-        "text/x-shellscript" = ["nvim-ghostty.desktop"];
-        "text/x-log" = ["nvim-ghostty.desktop"];
-        "application/json" = ["nvim-ghostty.desktop"];
-        "application/yaml" = ["nvim-ghostty.desktop"];
+        "text/plain" = ["nvim-zellij.desktop"];
+        "text/markdown" = ["nvim-zellij.desktop"];
+        "text/x-shellscript" = ["nvim-zellij.desktop"];
+        "text/x-log" = ["nvim-zellij.desktop"];
+        "application/json" = ["nvim-zellij.desktop"];
+        "application/yaml" = ["nvim-zellij.desktop"];
 
         "inode/directory" = ["yazi.desktop"];
 

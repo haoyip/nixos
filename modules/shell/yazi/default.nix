@@ -16,21 +16,25 @@
       [filechooser]
       cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
       default_dir=$HOME
-      env=TERMCMD='ghostty --title="File Chooser" -e'
+      env=TERMCMD='zellij terminal -e'
       open_mode=suggested
       save_mode=last
     '';
 
-    yaziDesktop = pkgs.makeDesktopItem {
+    # The wrapped yazi package installs its own yazi.desktop, which would
+    # shadow this one in the system profile. A lower priority number wins.
+    yaziDesktop = (pkgs.makeDesktopItem {
       name = "yazi";
       desktopName = "Yazi";
       genericName = "File Manager";
-      exec = "ghostty -e yazi";
+      exec = "zellij terminal -e yazi %f";
       terminal = false;
       categories = ["System" "FileTools" "FileManager"];
       mimeTypes = ["inode/directory"];
       icon = "${./yazi.png}";
-    };
+    }).overrideAttrs (old: {
+      meta = (old.meta or {}) // {priority = 4;};
+    });
   in {
     environment = {
       systemPackages = [

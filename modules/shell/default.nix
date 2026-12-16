@@ -42,6 +42,7 @@
       wl-clipboard
       xh
       yt-dlp
+      zellij
 
       # dev
       bacon

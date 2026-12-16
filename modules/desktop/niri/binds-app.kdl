@@ -1,6 +1,6 @@
 binds {
   Mod+Return hotkey-overlay-title="Terminal" repeat=false {
-    spawn "ghostty"
+    spawn "zellij" "terminal"
   }
   Mod+N hotkey-overlay-title="Chromium" repeat=false {
     spawn "chromium"
