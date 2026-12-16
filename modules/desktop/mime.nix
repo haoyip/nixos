@@ -80,11 +80,11 @@
 
         "inode/directory" = ["yazi.desktop"];
 
-        "application/pdf" = ["librewolf.desktop"];
+        "application/pdf" = ["chromium-browser.desktop"];
 
-        "x-scheme-handler/http" = ["librewolf.desktop"];
-        "x-scheme-handler/https" = ["librewolf.desktop"];
-        "text/html" = ["librewolf.desktop"];
+        "x-scheme-handler/http" = ["chromium-browser.desktop"];
+        "x-scheme-handler/https" = ["chromium-browser.desktop"];
+        "text/html" = ["chromium-browser.desktop"];
       };
   };
 }

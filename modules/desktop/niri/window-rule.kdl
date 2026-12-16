@@ -34,22 +34,6 @@ window-rule {
 }
 
 window-rule {
-  match app-id="librewolf"
-  open-maximized-to-edges true
-}
-
-window-rule {
-  match app-id="librewolf" title="^Picture-in-Picture$"
-
-  open-maximized-to-edges false
-  open-floating true
-
-  default-floating-position x=32 y=32 relative-to="bottom-right"
-  default-column-width { fixed 800; }
-  default-window-height { fixed 450; }
-}
-
-window-rule {
   match app-id=".virt-manager-wrapped"
   open-maximized-to-edges true
 }

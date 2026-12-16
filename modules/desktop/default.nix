@@ -33,7 +33,6 @@
       jellyfin-mpv-shim
       krita
       libreoffice
-      librewolf
       mpv
       musescore
       obs-studio
