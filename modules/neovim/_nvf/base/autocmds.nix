@@ -45,10 +45,10 @@
       # highlight on yank
       {
         group = "highlight_yank";
-        event = ["TextYankPost"];
+        event = ["TextYankPost" "TextPutPost"];
         callback = lua ''
           function()
-            vim.highlight.on_yank()
+            vim.highlight.hl_op()
           end
         '';
       }
