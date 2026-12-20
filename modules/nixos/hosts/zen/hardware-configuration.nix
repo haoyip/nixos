@@ -39,7 +39,10 @@
       "drm.edid_firmware=eDP-1:edid/edid_mclk_fix.bin"
     ];
 
-    boot.initrd.luks.devices.cryptroot.device = "/dev/disk/by-uuid/6dc0ebc8-644a-44e9-a164-b1248ea9eec2";
+    boot.initrd.luks.devices.cryptroot = {
+      device = "/dev/disk/by-uuid/6dc0ebc8-644a-44e9-a164-b1248ea9eec2";
+      allowDiscards = true;
+    };
 
     fileSystems."/boot" = {
       device = "/dev/disk/by-uuid/48D9-7C92";
