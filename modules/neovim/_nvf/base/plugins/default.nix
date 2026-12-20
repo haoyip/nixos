@@ -13,7 +13,6 @@
     ./tiny-cmdline.nix
     ./todo-comments.nix
     ./treesitter.nix
-    ./vim-visual-multi.nix
     ./which-key.nix
     ./yazi.nix
   ];

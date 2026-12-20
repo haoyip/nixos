@@ -4,6 +4,7 @@
     ./diagnostic.nix
     ./folding.nix
     ./keymaps.nix
+    ./multicursor.nix
     ./plugins
     ./session.nix
     ./tab.nix

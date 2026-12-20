@@ -337,15 +337,25 @@
         desc = "Move Up";
       }
 
-      # clear search on escape
+      # clear search and multicursors on escape
       {
-        mode = ["i" "n" "s"];
+        mode = ["i" "n" "s" "x"];
         key = "<esc>";
         lua = true;
         expr = true;
         desc = "Escape and Clear hlsearch";
         action = ''
           function()
+            local buf = vim.api.nvim_get_current_buf()
+            vim.api.nvim_buf_clear_namespace(
+              buf,
+              vim.api.nvim_create_namespace("nvim.multicursor"),
+              0,
+              -1
+            )
+            vim.b[buf]._nvf_mc_word = nil
+            vim.b[buf]._nvf_mc_anchor = nil
+            vim.b[buf]._nvf_mc_focus = nil
             vim.cmd("noh")
             return "<esc>"
           end
