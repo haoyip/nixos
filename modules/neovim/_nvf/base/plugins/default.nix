@@ -8,10 +8,7 @@
     ./gitsigns.nix
     ./grug-far.nix
     ./lualine.nix
-    ./mini-ai.nix
-    ./mini-icons.nix
-    ./mini-notify.nix
-    ./mini-surround.nix
+    ./mini.nix
     ./snacks.nix
     ./tiny-cmdline.nix
     ./todo-comments.nix
